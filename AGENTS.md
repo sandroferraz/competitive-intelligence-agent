@@ -1,6 +1,14 @@
 # Competitive Intelligence Agent
 
-Treat `DISCOVERY.md` as the approved baseline. Obtain human approval for critical or architectural decisions and before merging. Keep draft specifications and tickets local until the maintainer authorizes GitHub publication.
+Use [DISCOVERY.md](DISCOVERY.md) as the approved baseline and [SPEC.md](SPEC.md) as the approved requirements. Obtain human approval for critical or architectural decisions and before merging. Keep draft specifications and tickets local until the maintainer authorizes GitHub publication.
+
+## Issue workflow
+
+Work on one approved, unblocked issue at a time. Read the issue, its comments, the approved specification, and relevant ADRs before planning.
+
+1. Planning hands off the issue link, scope, acceptance criteria, vertical slices, agreed test boundaries, dependencies, and decisions requiring approval.
+2. Implementation works on the issue branch. Build small, independently verifiable vertical slices. For each behavior change, start with a failing test at the highest practical public boundary, make it pass with the smallest change, and keep tests passing through any agreed refactoring. Capture failing and passing results and run the applicable checks.
+3. Prepare a linked draft PR and hand off the issue, approved specification, diff, test and check results, and known limitations. Independent Review starts in fresh context, checks acceptance criteria, defects, regressions, and test gaps, and reports findings with file references. Review is read-only. Implementation addresses the findings and reruns the relevant checks.
 
 ## Git workflow
 
@@ -10,7 +18,7 @@ Link each implementation PR to its issue and include a summary, implementation d
 
 ## Agent skills
 
-Use Codex as the primary coding agent and keep GitHub Copilot instructions complementary to this file. Use the versioned copies under `.agents/skills/` and write repository documentation and issues in English.
+Use Codex as the primary coding agent and keep GitHub Copilot instructions complementary to this file. Choose the smallest applicable set from the [versioned skill inventory](docs/agents/skills-upstream.md). Obtain maintainer approval before adding skills and follow repository approval boundaries when invoking them. Write repository documentation and issues in English.
 
 ### Issue tracker
 
@@ -18,4 +26,4 @@ Track work in GitHub Issues for `sandroferraz/competitive-intelligence-agent` an
 
 ### Domain docs
 
-Use the single-context layout with a root glossary and ADRs under `docs/adr/` when available. See [domain documentation instructions](docs/agents/domain.md).
+Use the single-context layout with a root glossary and ADRs under `docs/adr/` when available. Flag conflicts with existing ADRs and record new architectural decisions after approval. See [domain documentation instructions](docs/agents/domain.md).
