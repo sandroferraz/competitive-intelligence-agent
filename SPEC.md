@@ -1,6 +1,6 @@
 # Competitive Intelligence Agent — Specification
 
-**Status** — Draft for human approval
+**Status** — Approved
 
 **Approved baseline** — [DISCOVERY.md](DISCOVERY.md), Q1–Q108
 
@@ -74,11 +74,11 @@ Use the working name `competitive-intelligence-agent`, with `competitive_intelli
 - Use one short-lived `<type>/<issue-number>-<short-description>` branch per GitHub Issue. Require a PR, independent review, successful mandatory CI checks, and human approval before a squash merge into linear `main`. Disable auto-merge and delete feature branches after merge. Prevent direct pushes, force pushes, and deletion of `main` where GitHub permissions and protection rules allow. The GitHub ruleset is temporarily disabled. Applying and verifying the approved protections is pending. (Q86–Q90, Q97–Q100)
 - Use Conventional Commits 1.0.0 for commit subjects and PR titles, with `<type>(<scope>): <description>` and any applicable breaking-change marker. Use the approved type and scope lists in `DISCOVERY.md`. Write descriptions in English with a lowercase imperative verb, omit the trailing period, and aim for a subject of at most 72 characters. Use optional bodies to explain why and reference issues when applicable. Mark breaking changes according to the standard and exclude sensitive information. Each implementation PR links its issue and includes a summary, implementation details, testing evidence, acceptance criteria, and known limitations. Its title and description provide the basis for the squash commit message. (Q91–Q100)
 - Include canonical `AGENTS.md` guidance, consistent complementary Copilot instructions, a PR template, and a GitHub Actions PR-title check in the scaffolding backlog. Verify and pin chosen skills, including their licensing and dependencies, before installation. Commitizen and Release Please are future considerations. (Q64–Q67, Q105–Q108)
-- Use Semantic Versioning 2.0.0. The proposed manual `0.x` strategy is to tag `v0.1.0` after M3 meets prototype acceptance, use `0.x` minor releases for capability changes and patches for compatible fixes, and tag `v1.0.0` after M7 and portfolio acceptance. Document compatibility changes in release notes. After v1.0, use Conventional Commits to support version increments. Defer automated releases and changelog generation. (Q76, Q101–Q104)
+- Use Semantic Versioning 2.0.0. The manual `0.x` strategy is to tag `v0.1.0` after M3 meets prototype acceptance, use `0.x` minor releases for capability changes and patches for compatible fixes, and tag `v1.0.0` after M7 and portfolio acceptance. Document compatibility changes in release notes. After v1.0, use Conventional Commits to support version increments. Defer automated releases and changelog generation. (Q76, Q101–Q104)
 
 ## Testing Decisions
 
-Use Pytest and verify observable behavior at the highest practical boundary. The repository has no application or test suite yet. The following test boundaries are proposed for review with this draft.
+Use Pytest and verify observable behavior at the highest practical boundary. The repository has no application or test suite yet. Use the following test boundaries.
 
 | Test boundary | Acceptance evidence |
 |---|---|
@@ -123,4 +123,3 @@ The roadmap targets 20 hours to v0.1 and 50 cumulative hours to v1.0. Begin with
 - Set numeric budgets, timeout/retry policy, and safe checkpoint/resume behavior, including how to avoid duplicated tool calls where feasible. Track API costs as estimates.
 - Select the five scenarios, frozen fixtures, rubrics, and human sample. Calibrate semantic thresholds before promoting them to gates.
 - Verify dependencies, skill versions and discovery, GitHub permissions, and pending repository protection. Define the precise required CI check names when workflows exist.
-- Review the proposed test boundaries and manual `0.x` release policy before using them as implementation criteria.
