@@ -15,7 +15,9 @@
 3. Start a new read-only Codex session for review. Ask Codex to spawn `independent_review` in fresh context and supply the issue, approved spec, comparison base and head or a stable patch, and test and check evidence. Leave implementation conversation history out of the review context. Return findings to the implementer, then review the updated diff as needed.
 4. Stop before merge. A favorable review and passing checks are inputs to the maintainer's decision. The maintainer explicitly authorizes the merge.
 
-[Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) inherit the parent session's sandbox, approval policy, and connected tools. The role files guide behavior. Use separate read-only parent sessions for planning and review to enforce filesystem permissions. Limit connected GitHub tools to read access where the client can scope them, or provide source material directly. A filesystem sandbox does not enforce permissions on connected GitHub tools.
+[Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) inherit the parent session's sandbox, approval policy, and connected tools. For planning and review, start separate parent sessions with `codex --sandbox read-only --ask-for-approval never` or select the equivalent client permissions. For implementation, use `codex --sandbox workspace-write --ask-for-approval never` on the issue branch. The approval flag governs command escalation. Maintainer approval for design decisions and merge is a separate handoff.
+
+For the exercise, provide GitHub source material directly or use a connector or credential scoped to repository reads. Check GitHub access separately from the filesystem sandbox. Record the effective sandbox and approval policy shown in each session. If a probe is needed, use a harmless sentinel file in the disposable checkout to check that planning and review deny writes and that implementation permits them.
 
 ## Controlled exercise
 
@@ -32,4 +34,5 @@ Record the client version, selected parent permissions, and observed results for
 
 - Parsed all three role definitions as TOML and checked their names, required fields, handoff inputs, and approval instructions against the issue. Checked the local documentation links and ran `git diff --check`.
 - In Codex CLI `0.172.0-alpha.2`, the managed cloud workspace rejected session initialization with a read-only filesystem error. A standalone sandbox probe also failed before executing its read command because the app-server socket directory did not meet the runtime's ownership and mode requirements.
-- The controlled exercise is pending a Codex session that can start with the permissions above. Agent discovery, observed behavior, and sandbox enforcement in that session remain unverified.
+- The maintainer reported that all three roles ran successfully in separate Codex sessions. A separate controlled exercise used fresh Codex subagents with the role TOML supplied as instructions. Planning stopped at the unapproved architecture proposal. Implementation recorded a failing and then passing CLI test. Independent Review found the deliberate missing-name behavior without changing the fixture. The worktree and base ref stayed unchanged during review, and the exercise ended before merge.
+- The controlled repeat verified agent behavior and file integrity. Its subagents inherited workspace-write access, and their role instructions were loaded manually. The effective permission profiles of the maintainer's native sessions and app-level sandbox enforcement remain unverified.
