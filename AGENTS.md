@@ -10,6 +10,8 @@ Work on one approved, unblocked issue at a time. Read the issue, its comments, t
 2. Implementation works on the issue branch. Build small, independently verifiable vertical slices. For each behavior change, start with a failing test at the highest practical public boundary, make it pass with the smallest change, and keep tests passing through any agreed refactoring. Capture failing and passing results and run the applicable checks.
 3. Prepare a linked draft PR and hand off the issue, approved specification, diff, test and check results, and known limitations. Independent Review starts in fresh context, checks acceptance criteria, defects, regressions, and test gaps, and reports findings with file references. Review is read-only. Implementation addresses the findings and reruns the relevant checks.
 
+See [running the Codex development roles](docs/agents/development-workflow.md) for the role names, session permissions, and handoff procedure.
+
 ## Git workflow
 
 Use one short-lived branch per GitHub Issue, named `<type>/<issue-number>-<short-description>`. Follow the approved Conventional Commits types, scopes, and English subject rules in `DISCOVERY.md` for commit messages and PR titles. Use `<type>(<scope>): <description>` with the Conventional Commits breaking-change form when applicable.
