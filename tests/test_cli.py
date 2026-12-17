@@ -74,7 +74,7 @@ def test_invalid(tmp_path):
 
 def test_live_disabled(tmp_path):
     result = cli(tmp_path, "Compare", "--live")
-    assert result.returncode == 1 and "budget" in result.stderr
+    assert result.returncode == 1 and "manual authorization" in result.stderr
     assert not (tmp_path / "artifacts").exists()
 
 

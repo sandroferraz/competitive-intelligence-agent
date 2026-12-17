@@ -32,7 +32,7 @@ def run(
         field = error.errors()[0]["loc"][0]
         raise typer.BadParameter(f"Invalid {field}") from None
     if live:
-        typer.echo("Live mode disabled pending model and budget approval.", err=True)
+        typer.echo("Live mode disabled pending manual authorization.", err=True)
         raise typer.Exit(1)
     report = research(request, simulated.lookup, simulated.compare)
     folder = Path("artifacts") / report.execution_id

@@ -26,11 +26,9 @@ Open `report.md` and `report.json` in the printed
 so keep secrets out of CLI inputs. Exit codes are 0 for completion, 1 for
 failure, 2 for invalid input and 3 for incomplete research.
 
-Offline runs require no API key and incur no provider charges. Live execution
-is disabled pending model selection, current pricing and approved limits.
-Before a manual smoke test, check the maximum estimated cost including retries
-against the remaining USD 15 project budget. Unknown pricing or insufficient
-funds must block the test.
+Offline runs require no API key and incur no provider charges. The CLI
+blocks `--live`. See the [M1 cost estimate and safeguards](docs/m1-budget.md)
+for the approved limits and offline verification steps.
 
 ## Contributor checks
 
