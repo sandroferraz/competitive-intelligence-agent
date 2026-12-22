@@ -23,6 +23,7 @@ def test_offline_comparison(tmp_path):
     assert folder.parent == tmp_path / "artifacts"
     assert folder.name == data["execution_id"]
     assert data["status"] == "completed"
+    assert {"source_origin", "sources", "claims"}.isdisjoint(data)
     assert data["estimated_usd"] == 0
     for value in (
         folder.name,

@@ -3,7 +3,9 @@ name = "competitive-intelligence-agent"
 version = "0.0.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "httpx>=0.29,<1",
     "litellm>=1.114.0",
+    "mcp>=1.29,<2",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
     "typer>=0.29.4",
@@ -14,6 +16,7 @@ dev = ["mypy", "pytest", "ruff"]
 
 [project.scripts]
 cia = "competitive_intelligence.cli:app"
+cia-mcp-smoke = "competitive_intelligence.exa:main"
 
 [build-system]
 requires = ["uv_build>=0.13,<0.14"]
