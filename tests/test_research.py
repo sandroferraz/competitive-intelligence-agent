@@ -56,3 +56,27 @@ def test_limits(limits, reason):
         request, lambda _: "fixture", lambda *_: pytest.fail("blocked"), limits
     )
     assert report.reason == reason
+
+
+def test_fixture_permissionerror_remains_a_tool_failure():
+    def denied(_request):
+        raise PermissionError("secret")
+
+    report = research(request, denied, lambda *_: pytest.fail("model call"))
+    assert report.status == "failed"
+    assert report.reason == "tool_failure"
+    assert "secret" not in report.model_dump_json()
+
+
+def test_existing_comparison_is_retained_when_the_model_returns_late(monkeypatch):
+    from importlib import import_module
+
+    research_module = import_module("competitive_intelligence.research")
+    times = iter((0, 0, 0, 1))
+    monkeypatch.setattr(research_module, "monotonic", lambda: next(times))
+    report = research(
+        request, lambda _: "evidence", lambda *_: "comparison", Limits(seconds=1)
+    )
+    assert report.status == "incomplete"
+    assert report.reason == "deadline"
+    assert report.comparison == "comparison"

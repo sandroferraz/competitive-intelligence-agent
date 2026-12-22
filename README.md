@@ -30,6 +30,35 @@ Offline runs require no API key and incur no provider charges. The CLI
 blocks `--live`. See the [M1 cost estimate and safeguards](docs/m1-budget.md)
 for the approved limits and offline verification steps.
 
+## Run the fixed live MCP comparison
+
+```sh
+uv run --locked cia-mcp-smoke --confirm-live
+```
+
+This explicit opt-in sends one fixed public query about Trello and Asana
+workflows to Exa. It takes no question, credentials, or other search arguments.
+The command writes `report.md` and `report.json` under `artifacts/<execution-id>/`
+and uses the same exit codes as the offline command. The report compares cited
+vendor statements about task organization. It reports incomplete coverage when
+relevant excerpts are missing and does not infer feature parity.
+
+We selected the [MIT-licensed Exa MCP server](https://github.com/exa-labs/exa-mcp-server/blob/main/LICENSE)
+for this narrow PoC after one anonymous smoke test retrieved three attributable
+sources. These were [Atlassian’s Trello support guide](https://support.atlassian.com/trello/docs/using-trello/),
+[Trello’s product guide](https://trello.com/guide/trello-101), and
+[Asana’s vendor comparison page](https://asana.com/compare/asana-vs-trello).
+That run verified retrieval before the final relevance checks. Vendor material
+is useful for attribution and can be promotional or incomplete.
+
+The client permits the fixed HTTPS endpoint and the selected read-only search,
+with no redirects or client retries. Its run deadline is 12 seconds, the
+cumulative response-body cap is 128 KiB, and the search requests at most three
+results with excerpts bounded to 600 characters. It retains the platform proxy
+and TLS settings and sends no application credentials to the MCP origin.
+Anonymous access can be rate-limited and incurs no credentialed API charges.
+[Exa’s server may retry upstream](https://github.com/exa-labs/exa-mcp-server/blob/main/src/tools/webSearchAdvanced.ts).
+
 ## Contributor checks
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run
